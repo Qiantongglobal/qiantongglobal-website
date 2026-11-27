@@ -110,7 +110,7 @@ export default function ProductPage() {
                 {[
                   { label: t("product_code"), value: sku.code, mono: true },
                   { label: t("product_category"), value: t(category.titleKey) },
-                  { label: t("product_cert"), value: "CE MDR 2017/745" },
+                  { label: t("product_cert"), value: sku.cert ?? "CE MDR 2017/745" },
                 ].map((fact) => (
                   <div
                     key={fact.label}
@@ -127,6 +127,11 @@ export default function ProductPage() {
                   </div>
                 ))}
               </dl>
+              {sku.certNote && (
+                <p className="mt-2 max-w-[30rem] text-[11.5px] leading-[1.6] text-muted-foreground">
+                  * {lang === "zh" && sku.certNoteZh ? sku.certNoteZh : sku.certNote}
+                </p>
+              )}
 
               {/* Every quote request now lands in the one form, carrying the
                   product code so the buyer never has to retype it. Email stays

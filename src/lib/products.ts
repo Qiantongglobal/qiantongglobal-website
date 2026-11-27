@@ -49,6 +49,10 @@ export interface Sku {
    * 报价、PI、单证仍以英文 application 为准。
    */
   applicationZh: string;
+  /** 证书口径。新品按供应商目录声明照写，并标注来源；旧 SKU 不设此字段，走默认 CE MDR 2017/745 */
+  cert?: string;
+  certNote?: string;
+  certNoteZh?: string;
 }
 
 export interface Category {
@@ -75,6 +79,8 @@ export interface Category {
   /** 源图像素尺寸，写进 <img width/height> 让浏览器加载前就能推断布局 */
   imageW: number;
   imageH: number;
+  /** 品类证书标签，未设则走默认 CE MDR 2017/745 */
+  cert?: string;
 }
 
 /**
@@ -127,6 +133,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Elastomere Infusionspumpe",
     "QG-RT-003": "Enterales Ernährungsset",
     "QG-RT-004": "IV-Verweilkanüle",
+    "QG-IN-001": "Veterinärspritze",
+    "QG-IN-002": "Veterinärnadel",
+    "QG-IN-003": "Sicherheitsspritze mit Nadelschutz",
+    "QG-IN-004": "Insulinspritze, U-40 / U-100",
+    "QG-IN-005": "Einmalspritze, 3-Teile",
   },
   fr: {
     "QG-AN-001": "Sonde d'intubation renforcée",
@@ -164,6 +175,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Perfuseur élastomérique",
     "QG-RT-003": "Kit de nutrition entérale",
     "QG-RT-004": "Cathéter veineux périphérique",
+    "QG-IN-001": "Seringue vétérinaire",
+    "QG-IN-002": "Aiguille vétérinaire",
+    "QG-IN-003": "Seringue de sécurité à protection d'aiguille",
+    "QG-IN-004": "Seringue à insuline, U-40 / U-100",
+    "QG-IN-005": "Seringue stérile, 3 parties",
   },
   es: {
     "QG-AN-001": "Tubo endotraqueal reforzado",
@@ -201,6 +217,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Bomba elastomérica",
     "QG-RT-003": "Equipo de nutrición enteral",
     "QG-RT-004": "Catéter venoso periférico",
+    "QG-IN-001": "Jeringa veterinaria",
+    "QG-IN-002": "Aguja veterinaria",
+    "QG-IN-003": "Jeringa de seguridad con protector de aguja",
+    "QG-IN-004": "Jeringa de insulina, U-40 / U-100",
+    "QG-IN-005": "Jeringa estéril, 3 piezas",
   },
   it: {
     "QG-AN-001": "Tubo endotracheale rinforzato",
@@ -238,6 +259,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Pompa elastomerica",
     "QG-RT-003": "Set per nutrizione enterale",
     "QG-RT-004": "Cannula endovenosa",
+    "QG-IN-001": "Siringa veterinaria",
+    "QG-IN-002": "Ago veterinario",
+    "QG-IN-003": "Siringa di sicurezza con protezione dell'ago",
+    "QG-IN-004": "Siringa per insulina, U-40 / U-100",
+    "QG-IN-005": "Siringa sterile, 3 parti",
   },
   pt: {
     "QG-AN-001": "Sonda endotraqueal reforçada",
@@ -275,6 +301,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Bomba elastomérica",
     "QG-RT-003": "Equipo de nutrição enteral",
     "QG-RT-004": "Cateter intravenoso",
+    "QG-IN-001": "Seringa veterinária",
+    "QG-IN-002": "Agulha veterinária",
+    "QG-IN-003": "Seringa de segurança com proteção de agulha",
+    "QG-IN-004": "Seringa de insulina, U-40 / U-100",
+    "QG-IN-005": "Seringa estéril, 3 partes",
   },
   el: {
     "QG-AN-001": "Ενισχυμένος ενδοτραχειακός σωλήνας",
@@ -312,6 +343,11 @@ export const skuNamesByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Ελαστομερής αντλία έγχυσης",
     "QG-RT-003": "Σετ εντερικής σίτισης",
     "QG-RT-004": "Ενδοφλέβιος καθετήρας",
+    "QG-IN-001": "Κτηνιατρική σύριγγα",
+    "QG-IN-002": "Κτηνιατρική βελόνα",
+    "QG-IN-003": "Σύριγγα ασφαλείας με προστατευτικό βελόνας",
+    "QG-IN-004": "Σύριγγα ινσουλίνης, U-40 / U-100",
+    "QG-IN-005": "Αποστειρωμένη σύριγγα, 3 τμημάτων",
   },
 };
 
@@ -352,6 +388,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Mechanische Pumpe, die ohne Stromzufuhr eine Infusion mit fester Rate abgibt; eingesetzt für kontinuierliche Analgesie und Chemotherapie außerhalb des Krankenhauses.",
     "QG-RT-003": "Ernährungsset für die enterale Ernährung, verbindet den Nährlösungsbehälter mit einer Magensonde oder PEG-Sonde.",
     "QG-RT-004": "Peripherer Venenverweilkatheter für kurzfristige Gefäßzugänge, mit Injektionsport und Flügeln zur Fixierung.",
+    "QG-IN-001": "Sterile Spritze für Tiergesundheitszwecke, mit oder ohne aufgesetzte Nadel. Luer-Lock-Ausführungen im gängigen Bereich von 3 ml bis 60 ml für Tierarztpraxen und Viehzuchtbetriebe.",
+    "QG-IN-002": "Sterile Injektionsnadel für Veterinärzwecke, mit Kunststoff- oder Aluminiumnabe in Kalibern von 30G bis 14G für unterschiedliche Tiergrößen.",
+    "QG-IN-003": "Einmalspritze mit Nadelschutz, der nach der Injektion aktiviert werden kann, um das Risiko von Nadelstichverletzungen zu senken. Ausführung mit fester Nadel und mit Gleithülse für klinische Sicherheitsprogramme.",
+    "QG-IN-004": "Feinkalibrige Spritze zur subkutanen Insulinverabreichung in U-40- und U-100-Teilung. Kurze Formate von 0,3 ml bis 1 ml für die Diabetesversorgung von Mensch und Tier.",
+    "QG-IN-005": "Universelle Dreiteil-Spritze mit Zylinder, Kolben und Dichtung, mit oder ohne Injektionsnadel. Luer-Slip- und Luer-Lock-Ausführungen für Routineinjektionen und Aufziehen.",
     "QG-SU-001": "Steriler Kittel für das OP-Team, in verstärkter und Standardausführung für unterschiedlich starke Flüssigkeitsbelastung.",
     "QG-SU-002": "Eingriffs-Set, das Kittel, Abdeckungen und das Verbrauchsmaterial einer Operation in einer sterilen Abfolge vereint.",
     "QG-SU-003": "Griff für die intraoperative Absaugung, anschließbar an die OP-Absaugleitung und verschiedene Spitzen.",
@@ -389,6 +430,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Pompe mécanique délivrant une perfusion à débit fixe sans alimentation électrique, utilisée pour l'analgésie continue et la chimiothérapie en dehors de l'hôpital.",
     "QG-RT-003": "Kit de nutrition entérale, reliant le réservoir de nutrition à une sonde nasogastrique ou de gastrostomie.",
     "QG-RT-004": "Cathéter veineux périphérique pour un accès vasculaire de courte durée, avec robinet d'injection et ailettes de fixation.",
+    "QG-IN-001": "Seringue stérile à usage vétérinaire, avec ou sans aiguille montée. Configurations à embout Luer dans la gamme courante de 3 ml à 60 ml pour cliniques vétérinaires et élevages.",
+    "QG-IN-002": "Aiguille hypodermique stérile pour injection vétérinaire, avec embase en plastique ou en aluminium, de 30G à 14G selon la taille de l'animal.",
+    "QG-IN-003": "Seringue à usage unique avec protecteur d'aiguille activable après l'injection pour réduire le risque de piqûre. Modèles à aiguille fixe et à manchon coulissant pour les programmes de sécurité clinique.",
+    "QG-IN-004": "Seringue à aiguille fine pour administration sous-cutanée d'insuline, graduée U-40 et U-100. Formats courts de 0,3 ml à 1 ml pour la prise en charge du diabète chez l'homme et l'animal.",
+    "QG-IN-005": "Seringue trois pièces polyvalente avec corps, piston et joint, avec ou sans aiguille. Embouts Luer glide et Luer lock pour injections courantes et prélèvements.",
     "QG-SU-001": "Blouse stérile pour l'équipe opératoire, en version renforcée et standard selon le niveau d'exposition aux liquides.",
     "QG-SU-002": "Kit opératoire combinant blouse, champs et consommable d'une intervention en une seule séquence stérile.",
     "QG-SU-003": "Poignée d'aspiration peropératoire, se raccordant à la tubulure d'aspiration du bloc et à une gamme d'embouts.",
@@ -426,6 +472,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Bomba mecánica que administra perfusión a ritmo fijo sin alimentación eléctrica, usada para analgesia continua y quimioterapia fuera del hospital.",
     "QG-RT-003": "Equipo para nutrición enteral, conecta el contenedor de nutrición a una sonda nasogástrica o de gastrostomía.",
     "QG-RT-004": "Catéter venoso periférico para acceso vascular de corta duración, con llave de inyección y aletas de fijación.",
+    "QG-IN-001": "Jeringa estéril para uso veterinario, con o sin aguja acoplada. Configuraciones Luer Lock en el rango habitual de 3 ml a 60 ml para clínicas veterinarias y explotaciones ganaderas.",
+    "QG-IN-002": "Aguja hipodérmica estéril para inyección veterinaria, con cánula de plástico o aluminio, de 30G a 14G para distintos tamaños de animal.",
+    "QG-IN-003": "Jeringa de un solo uso con protector de aguja que se activa tras la inyección para reducir el riesgo de pinchazo. Diseños de aguja fija y funda deslizante para programas de seguridad clínica.",
+    "QG-IN-004": "Jeringa de calibre fino para administración subcutánea de insulina, graduada U-40 y U-100. Formatos cortos de 0,3 ml a 1 ml para el cuidado de la diabetes en personas y animales.",
+    "QG-IN-005": "Jeringa universal de tres piezas con cuerpo, émbolo y junta, con o sin aguja. Conectores Luer Slip y Luer Lock para inyecciones rutinarias y extracción.",
     "QG-SU-001": "Bata estéril para el equipo quirúrgico, en versión reforzada y estándar según el nivel de exposición a líquidos.",
     "QG-SU-002": "Kit quirúrgico que combina bata, campos y el material de una intervención en una única secuencia estéril.",
     "QG-SU-003": "Mango de aspiración intraoperatoria, se conecta a la tubuladura de aspiración del quirófano y a distintas puntas.",
@@ -463,6 +514,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Pompa meccanica che eroga infusione a portata fissa senza alimentazione elettrica, usata per analgesia continua e chemioterapia fuori ospedale.",
     "QG-RT-003": "Set per nutrizione enterale, collega il contenitore della nutrizione a un sondino nasogastrico o di gastrostomia.",
     "QG-RT-004": "Cannula venosa periferica per accesso vascolare di breve durata, con porta di iniezione e alette di fissaggio.",
+    "QG-IN-001": "Siringa sterile per uso veterinario, con o senza ago applicato. Configurazioni Luer Lock nella gamma abituale da 3 ml a 60 ml per cliniche veterinarie e allevamenti.",
+    "QG-IN-002": "Ago ipodermico sterile per iniezione veterinaria, con mozzo in plastica o alluminio, da 30G a 14G per diverse dimensioni degli animali.",
+    "QG-IN-003": "Siringa monouso con protezione dell'ago attivabile dopo l'iniezione per ridurre il rischio di punture. Versioni con ago fisso e manica scorrevole per programmi di sicurezza clinica.",
+    "QG-IN-004": "Siringa a calibro fine per somministrazione sottocutanea di insulina, graduata U-40 e U-100. Formati corti da 0,3 ml a 1 ml per la gestione del diabete in persone e animali.",
+    "QG-IN-005": "Siringa universale a tre parti con corpo, stantuffo e tenuta, con o senza ago. Attacchi Luer Slip e Luer Lock per iniezioni correnti e prelievi.",
     "QG-SU-001": "Casacca sterile per l'equipe chirurgica, in versione rinforzata e standard per diversi livelli di esposizione ai liquidi.",
     "QG-SU-002": "Kit operatorio che combina casacca, campi e consumabili di un intervento in un'unica sequenza sterile.",
     "QG-SU-003": "Manico di aspirazione intraoperatoria, collegabile alla tubazione aspirazione della sala e a diverse punte.",
@@ -500,6 +556,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Bomba mecânica que administra perfusão a ritmo fixo sem energia elétrica, usada para analgesia contínua e quimioterapia fora do hospital.",
     "QG-RT-003": "Equipo para nutrição enteral, conecta o recipiente de nutrição a uma sonda nasogástrica ou de gastrostomia.",
     "QG-RT-004": "Cateter venoso periférico para acesso vascular de curta duração, com porta de injeção e aletas de fixação.",
+    "QG-IN-001": "Seringa estéril para uso veterinário, com ou sem agulha acoplada. Configurações Luer Lock na faixa usual de 3 ml a 60 ml para clínicas veterinárias e criações.",
+    "QG-IN-002": "Agulha hipodérmica estéril para injeção veterinária, com cubo de plástico ou alumínio, de 30G a 14G para diferentes portes de animais.",
+    "QG-IN-003": "Seringa de uso único com proteção de agulha que pode ser ativada após a injeção para reduzir o risco de picada. Modelos com agulha fixa e manga deslizante para programas de segurança clínica.",
+    "QG-IN-004": "Seringa de calibre fino para administração subcutânea de insulina, graduada U-40 e U-100. Formatos curtos de 0,3 ml a 1 ml para o cuidado do diabetes em pessoas e animais.",
+    "QG-IN-005": "Seringa universal de três partes com corpo, êmbolo e vedação, com ou sem agulha. Conexões Luer Slip e Luer Lock para injeções rotineiras e aspiração.",
     "QG-SU-001": "Avental estéril para a equipe cirúrgica, nas versões reforçada e padrão para diferentes níveis de exposição a líquidos.",
     "QG-SU-002": "Kit cirúrgico que combina avental, campos e consumíveis de uma intervenção em uma única sequência estéril.",
     "QG-SU-003": "Cabo de aspiração intraoperatória, conectável à tubulação de aspiração do bloco e a várias pontas.",
@@ -537,6 +598,11 @@ export const skuApplicationsByLang: Record<string, Record<string, string>> = {
     "QG-RT-002": "Μηχανική αντλία που χορηγεί έγχυση σταθερής ροής χωρίς ηλεκτρική τροφοδοσία, για συνεχή αναλγησία και χημειοθεραπεία εκτός νοσοκομείου.",
     "QG-RT-003": "Σετ εντερικής διατροφής, συνδέει το δοχείο τροφής με ρινογαστρικό σωλήνα ή γαστροστομία.",
     "QG-RT-004": "Περιφερειακός φλεβικός καθετήρας για βραχυχρόνια αγγειακή πρόσβαση, με σημείο ένεσης και πτερύγια στερέωσης.",
+    "QG-IN-001": "Αποστειρωμένη σύριγγα για κτηνιατρική χρήση, με ή χωρίς συνδεδεμένη βελόνα. Διαμορφώσεις Luer Lock στο συνηθισμένο εύρος 3 ml έως 60 ml για κτηνιατρικά ιατρεία και κτηνοτροφικές μονάδες.",
+    "QG-IN-002": "Αποστειρωμένη υποδόρια βελόνα για κτηνιατρική ένεση, με πλαστική ή αλουμινένια βάση, από 30G έως 14G για διαφορετικά μεγέθη ζώων.",
+    "QG-IN-003": "Σύριγγα μίας χρήσης με προστατευτικό βελόνας που ενεργοποιείται μετά την ένεση για τη μείωση του κινδύνου τρυπήματος. Σχέδια με σταθερή βελόνα και συρόμενο μανίκι για προγράμματα κλινικής ασφάλειας.",
+    "QG-IN-004": "Σύριγγα λεπτού διαμετρήματος για υποδόρια χορήγηση ινσουλίνης, βαθμονομημένη U-40 και U-100. Μικρά μεγέθη 0,3 ml έως 1 ml για τη φροντίδα του διαβήτη σε ανθρώπους και ζώα.",
+    "QG-IN-005": "Καθολική σύριγγα τριών τμημάτων με κύλινδρο, έμβολο και στεγανοποίηση, με ή χωρίς βελόνα. Συνδέσεις Luer Slip και Luer Lock για συνήθεις ενέσεις και αναρρόφηση.",
     "QG-SU-001": "Αποστειρωμένη ποδιά για την χειρουργική ομάδα, σε ενισχυμένη και τυπική έκδοση για διαφορετικά επίπεδα έκθεσης σε υγρά.",
     "QG-SU-002": "Χειρουργικό σετ που συνδυάζει ποδιά, σεντόνια και τα αναλώσιμα μιας επέμβασης σε μία αποστειρωμένη σειρά.",
     "QG-SU-003": "Λαβή αναρρόφησης κατά την επέμβαση, συνδέεται με τον σωλήνα αναρρόφησης του χειρουργείου και διάφορες κορυφές.",
@@ -1082,6 +1148,86 @@ export const categories: Category[] = [
           "Peripheral venous cannula for short-term vascular access, with injection port and wing fixation.",
         applicationZh:
           "外周静脉留置针，用于短期血管通路，带注射口与蝶翼固定。",
+      },
+    ],
+  },
+  {
+    id: "injection",
+    image: "/products/06-injection.webp",
+    imageScale: 1,
+    imageW: 900,
+    imageH: 560,
+    no: "06",
+    name: "Injection & Syringes",
+    titleKey: "focus_6",
+    descKey: "catd_6",
+    cert: "CE · FDA · ISO 13485",
+    count: 5,
+    skus: [
+      {
+        code: "QG-IN-001",
+        name: "Sterile Syringe for Veterinary Use",
+        nameZh: "兽用注射器",
+        slug: "veterinary-syringe",
+        cert: "CE · FDA · ISO 13485",
+        certNote: "Certification as stated in the supplier's catalogue. Document copies are verified at quotation stage.",
+        certNoteZh: "认证信息按供应商目录标注，证书复印件在报价环节核验。",
+        application:
+          "Sterile syringe for animal health use, with or without an attached needle. Luer-lock configurations across the common 3 ml to 60 ml range for veterinary clinics and livestock programmes.",
+        applicationZh:
+          "兽用无菌注射器，可带针或不带针。鲁尔锁接口，覆盖 3ml 至 60ml 常规规格，供兽医诊所与畜牧项目使用。",
+      },
+      {
+        code: "QG-IN-002",
+        name: "Veterinary Needle",
+        nameZh: "兽用针头",
+        slug: "veterinary-needle",
+        cert: "CE · FDA · ISO 13485",
+        certNote: "Certification as stated in the supplier's catalogue. Document copies are verified at quotation stage.",
+        certNoteZh: "认证信息按供应商目录标注，证书复印件在报价环节核验。",
+        application:
+          "Sterile hypodermic needle for veterinary injection, with plastic or aluminium hubs in gauges from 30G to 14G for different animal sizes.",
+        applicationZh:
+          "兽用无菌注射针头，塑料座与铝座两种，规格从 30G 到 14G，适配不同体型动物。",
+      },
+      {
+        code: "QG-IN-003",
+        name: "Safety Syringe, Shielded Needle",
+        nameZh: "安全注射器（护套式）",
+        slug: "safety-syringe-shielded-needle",
+        cert: "CE · FDA · ISO 13485",
+        certNote: "Certification as stated in the supplier's catalogue. Document copies are verified at quotation stage.",
+        certNoteZh: "认证信息按供应商目录标注，证书复印件在报价环节核验。",
+        application:
+          "Single-use syringe with a needle shield that can be activated after injection to reduce the risk of needlestick injury. Fixed-needle and sliding-sleeve designs for clinical safety programmes.",
+        applicationZh:
+          "一次性注射器，注射后可激活针头护套以降低针刺伤风险。提供固定针与滑动套筒两种设计，适用于临床安全项目。",
+      },
+      {
+        code: "QG-IN-004",
+        name: "Insulin Syringe, U-40 / U-100",
+        nameZh: "胰岛素注射器（U-40 / U-100）",
+        slug: "insulin-syringe",
+        cert: "CE · FDA · ISO 13485",
+        certNote: "Certification as stated in the supplier's catalogue. Document copies are verified at quotation stage.",
+        certNoteZh: "认证信息按供应商目录标注，证书复印件在报价环节核验。",
+        application:
+          "Fine-gauge syringe for subcutaneous insulin administration in U-40 and U-100 calibrations. Short 0.3 ml to 1 ml formats for diabetes care in people and animals.",
+        applicationZh:
+          "U-40 与 U-100 两种刻度的细针注射器，用于皮下注射胰岛素。0.3ml 至 1ml 短规格，用于人与动物的糖尿病护理。",
+      },
+      {
+        code: "QG-IN-005",
+        name: "Sterile Syringe, 3-Parts",
+        nameZh: "三件式无菌注射器",
+        slug: "sterile-syringe-3-parts",
+        cert: "CE · FDA · ISO 13485",
+        certNote: "Certification as stated in the supplier's catalogue. Document copies are verified at quotation stage.",
+        certNoteZh: "认证信息按供应商目录标注，证书复印件在报价环节核验。",
+        application:
+          "General-purpose three-part syringe with barrel, plunger and piston, with or without a hypodermic needle. Luer-slip and luer-lock configurations for routine injection and drawing up.",
+        applicationZh:
+          "通用三件式注射器，由针筒、推杆与活塞组成，可带或不带注射针。鲁尔滑动与鲁尔锁两种接口，用于常规注射与抽吸。",
       },
     ],
   },

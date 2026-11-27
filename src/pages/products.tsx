@@ -92,7 +92,7 @@ export default function ProductsPage() {
                         {t(cat.titleKey)}
                       </h2>
                       <span className="meta-label">
-                        {cat.count} {t("prod_pcs")} · CE MDR 2017/745 · OEM / ODM
+                        {cat.count} {t("prod_pcs")} · {cat.cert ?? "CE MDR 2017/745"} · OEM / ODM
                       </span>
                     </div>
 

@@ -143,4 +143,28 @@ export const categoryCopy: Record<string, CategoryCopy> = {
       },
     ],
   },
+
+  injection: {
+    h1: "Injection & Syringe Consumables",
+    seoTitle: "Syringes & Injection Consumables — Veterinary, Insulin, Safety & 3-Part",
+    metaDescription:
+      "Sterile syringes for veterinary use, insulin delivery, needlestick protection and general clinical injection. Wholesale supply with OEM packaging available.",
+    intro:
+      "Syringes are the highest-volume injectable consumable in both human and animal health. Qiantong Global supplies a focused range covering veterinary practice, insulin delivery, shielded-needle safety configurations and general three-part syringes, sourced from an established manufacturing group with a full catalogue of sterile injection devices.",
+    sections: [
+      {
+        heading: "What the range covers",
+        body: "The line includes sterile syringes for veterinary use with a matching veterinary needle range, safety syringes with a shielded needle that can be activated after injection, U-40 and U-100 insulin syringes for subcutaneous delivery, and general-purpose three-part syringes for routine clinical injection and drawing up. Each product has its own page with application notes and a product code for quotation.",
+      },
+      {
+        heading: "Sourcing and certification",
+        body: "Certification for this range is stated as provided in the supplier's catalogue: CE, FDA and ISO 13485. Document copies are verified at the quotation stage and certification coverage is confirmed for your destination before an order is placed. Specifications, pack configurations and any OEM or private-label arrangements are agreed during quotation rather than fixed on the site.",
+      },
+      {
+        heading: "Start with the products",
+        body: "Each product links to its own page with application notes. Technical specifications are shared during quotation — match them against your current demand before committing.",
+      },
+    ],
+  },
+
 };

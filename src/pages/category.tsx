@@ -118,7 +118,7 @@ export default function CategoryPage() {
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="h3-card">{t("nav_products")}</h2>
               <span className="meta-label">
-                {category.count} {t("prod_pcs")} · CE MDR 2017/745 · OEM / ODM
+                {category.count} {t("prod_pcs")} · {category.cert ?? "CE MDR 2017/745"} · OEM / ODM
               </span>
             </div>
 
