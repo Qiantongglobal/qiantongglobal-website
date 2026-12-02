@@ -78,6 +78,8 @@ async function main() {
         c.skus.map((sku) => ({ path: skuPath(c, sku), priority: '0.8', freq: 'monthly' }))
       ),
       { path: '/privacy', priority: '0.3', freq: 'yearly' },
+      { path: '/about', priority: '0.7', freq: 'monthly' },
+      { path: '/contact', priority: '0.8', freq: 'monthly' },
       { path: '/resources', priority: '0.7', freq: 'weekly' },
       ...articles.map((a) => ({ path: `/resources/${a.slug}`, priority: '0.6', freq: 'monthly' })),
     ]

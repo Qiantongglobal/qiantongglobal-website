@@ -12,6 +12,8 @@ import ResourcesPage from "./pages/resources";
 import ResourcePage from "./pages/resource";
 import NotFoundPage from "./pages/not-found";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import AboutPage from "./pages/about";
+import ContactPage from "./pages/contact";
 
 /**
  * Restores the expected scroll position on navigation: jump to the section
@@ -61,6 +63,8 @@ export default function AppContent() {
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/resources/:slug" element={<ResourcePage />} />
             <Route path="/privacy" element={<PrivacyPolicy />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </main>

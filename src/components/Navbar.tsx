@@ -19,7 +19,7 @@ export default function Navbar() {
 
   const navLinks = [
     { label: t("nav_home"), to: "/#home" },
-    { label: t("nav_about"), to: "/#about" },
+    { label: t("nav_about"), to: "/about" },
     { label: t("nav_products"), to: "/products" },
     { label: t("nav_resources"), to: "/resources" },
     { label: t("nav_solutions"), to: "/#solutions" },
@@ -70,7 +70,7 @@ export default function Navbar() {
             {/* On the dark hero this stays an outline button: the filled white
                 one competed with the hero's primary CTA for the same glance. */}
             <Link
-              to="/#contact"
+              to="/contact"
               className={`ml-1 px-4 py-2 text-[14.5px] font-semibold rounded-sm whitespace-nowrap transition-colors ${
                 onDark
                   ? "border border-white/[0.45] text-white hover:bg-white hover:text-[#00463E] hover:border-white"
@@ -107,7 +107,7 @@ export default function Navbar() {
             ))}
             <div className="px-4 pt-2">
               <Link
-                to="/#contact"
+                to="/contact"
                 className="block text-center px-4 py-3 bg-[#00463E] text-white text-sm font-semibold rounded-sm hover:bg-[#00594F] transition-colors"
                 onClick={() => setMobileOpen(false)}
               >

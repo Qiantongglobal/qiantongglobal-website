@@ -33,7 +33,7 @@ import { articles, articleText } from "@/lib/resources";
 import { useEffect, useState } from "react";
 import { submitInquiry } from "@/lib/inquiry";
 
-function ContactForm() {
+export function ContactForm() {
   const { t, lang } = useLanguage();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
