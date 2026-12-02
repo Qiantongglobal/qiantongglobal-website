@@ -5,7 +5,7 @@ export const SITE_URL = "https://www.qiantongglobal.com";
 /** Site-wide fallback, matching the tags in index.html */
 const DEFAULT_TITLE = "Qiantong Global — Medical Consumables Supply Chain Partner";
 const DEFAULT_DESCRIPTION =
-  "Medical consumables supply chain partner in Changyuan, China — the source of roughly 60% of China's output. CE-certified factories, on-site verification, OEM and ODM.";
+  "Medical consumables supply chain partner in Changyuan, China — the source of roughly 60% of China's output. CE-certified factories, pre-production confirmation, OEM and ODM.";
 
 interface SeoProps {
   /** Page title without the brand suffix */
